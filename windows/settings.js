@@ -226,6 +226,7 @@ function normalize(s) {
       // Keys in a phone window and on the phone (shared/phonechat.js): Enter sends in WhatsApp,
       // Instagram and Telegram (Shift+Enter a new line); the arrow keys swipe the screen.
       enterSends: bool(ph.enterSends, true),
+      hover: bool(ph.hover, true),
       uhid: bool(ph.uhid, false), // Type as a hardware keyboard (shared/uhidkbd.js)
       arrowSwipe: bool(ph.arrowSwipe, false),
       // Mirroring over wireless debugging: past adbd straight over the Wi-Fi (scrcpy.js), and the

@@ -129,6 +129,8 @@
   "Apps tab and Phone page": "Aba Apps e página Celular",
   "Architecture": "Arquitetura",
   "Arriving files": "Arquivos recebidos",
+  "Mouse hover": "Passar o mouse",
+  "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags": "O telefone vê o mouse sobre a tela, então efeitos de passar o mouse e dicas aparecem. Desligado: só vê cliques e arrastos",
   "Arrow keys swipe": "Setas deslizam",
   "Arrow keys swipe the screen (feeds, Reels, Shorts)": "As setas deslizam a tela (feeds, Reels, Shorts)",
   "As Windows notifications, from TwinDesk": "Como notificações do Windows, pelo TwinDesk",

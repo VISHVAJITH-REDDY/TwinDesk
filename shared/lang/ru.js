@@ -131,6 +131,8 @@
   "Apps tab and Phone page": "Вкладка «Приложения» и страница «Телефон»",
   "Architecture": "Архитектура",
   "Arriving files": "Входящие файлы",
+  "Mouse hover": "Наведение мыши",
+  "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags": "Телефон видит мышь над экраном, поэтому работают эффекты наведения и подсказки. Выкл.: он видит только клики и перетаскивание",
   "Arrow keys swipe": "Стрелки листают",
   "Arrow keys swipe the screen (feeds, Reels, Shorts)": "Клавиши со стрелками листают экран (ленты, Reels, Shorts)",
   "As Windows notifications, from TwinDesk": "Как уведомления Windows от TwinDesk",

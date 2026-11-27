@@ -131,6 +131,8 @@
   "Apps tab and Phone page": "Uygulamalar sekmesi ve Telefon sayfası",
   "Architecture": "Mimari",
   "Arriving files": "Gelen dosyalar",
+  "Mouse hover": "Fare üzerine gelme",
+  "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags": "Telefon fareyi ekranının üzerinde görür, böylece üzerine gelme efektleri ve ipuçları görünür. Kapalı: yalnızca tıklamaları ve sürüklemeleri görür",
   "Arrow keys swipe": "Ok tuşları kaydırır",
   "Arrow keys swipe the screen (feeds, Reels, Shorts)": "Ok tuşları ekranı kaydırır (akışlar, Reels, Shorts)",
   "As Windows notifications, from TwinDesk": "TwinDesk'ten Windows bildirimleri olarak",

@@ -130,6 +130,8 @@
   "Apps tab and Phone page": "Apps tab and Phone page",
   "Architecture": "Architecture",
   "Arriving files": "Arriving files",
+  "Mouse hover": "Mouse hover",
+  "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags": "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags",
   "Arrow keys swipe": "Arrow keys swipe",
   "Arrow keys swipe the screen (feeds, Reels, Shorts)": "Arrow keys swipe the screen (feeds, Reels, Shorts)",
   "As Windows notifications, from TwinDesk": "As Windows notifications, from TwinDesk",

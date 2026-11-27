@@ -130,6 +130,8 @@
   "Apps tab and Phone page": "应用标签页和手机页面",
   "Architecture": "架构",
   "Arriving files": "接收的文件",
+  "Mouse hover": "鼠标悬停",
+  "The phone sees the mouse over its screen, so hover effects and tooltips show. Off: it only sees clicks and drags": "手机能看到屏幕上方的鼠标，因此会显示悬停效果和提示。关闭后：只看到点击和拖动",
   "Arrow keys swipe": "方向键滑动",
   "Arrow keys swipe the screen (feeds, Reels, Shorts)": "方向键滑动屏幕（信息流、Reels、Shorts）",
   "As Windows notifications, from TwinDesk": "由 TwinDesk 以 Windows 通知显示",
