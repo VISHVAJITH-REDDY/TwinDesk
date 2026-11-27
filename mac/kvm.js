@@ -12,6 +12,7 @@ const P = require('../shared/protocol.js');
 const { CapsSync } = require('../shared/capsync.js');
 const blepipe = require('../shared/blepipe.js');
 const { KvmMoves } = require('../shared/kvm-moves.js');
+const { WheelScale } = require('../shared/wheelscale.js');
 const { LaneDrive, LaneDriven } = require('../shared/inputlane.js');
 const { KeyLayout } = require('../shared/keylayout.js');
 const CL = require('../shared/cursorlock.js');
@@ -47,6 +48,7 @@ class Kvm extends EventEmitter {
     this.acceptTimer = null;
     // k.mm summed while driving, sent as one (shared/kvm-moves.js): paced for Bluetooth, and held
     // (still summed) while the socket is backed up, so the pointer never replays old moves.
+    this.wheel = new WheelScale(); // the other computer's wheel times Scroll speed, a remainder kept (#315)
     this.moves = new KvmMoves({
       send: (m) => this.mode === 'driving' && this._driveMove(m),
       delay: () => (this._movesBle() ? P.KVM_MOVE_BLE_MS : 0),
@@ -764,7 +766,8 @@ class Kvm extends EventEmitter {
         break;
       case P.T.K_WHEEL: {
         const s = k.reverseScroll ? -1 : 1;
-        ev = { t: m.t, dx: num(m.dx) * s, dy: num(m.dy) * s, mode: m.mode === 'line' ? 'line' : 'pixel' };
+        const w = this.wheel.scale(num(m.dx) * s, num(m.dy) * s, k.scrollSpeed); // Scroll speed (#315)
+        ev = { t: m.t, dx: w.dx, dy: w.dy, mode: m.mode === 'line' ? 'line' : 'pixel' };
         break;
       }
       default:

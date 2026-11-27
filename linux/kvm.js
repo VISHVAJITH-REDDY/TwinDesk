@@ -655,9 +655,10 @@ class Kvm {
     } else if (ev.t === T.K_MOVE) {
       ev.dx = (Number(ev.dx) || 0) * k.speed;
       ev.dy = (Number(ev.dy) || 0) * k.speed;
-    } else if (ev.t === T.K_WHEEL && k.reverseScroll) {
-      ev.dx = -(Number(ev.dx) || 0);
-      ev.dy = -(Number(ev.dy) || 0);
+    } else if (ev.t === T.K_WHEEL && (k.reverseScroll || (k.scrollSpeed > 0 && k.scrollSpeed !== 1))) {
+      const f = (k.reverseScroll ? -1 : 1) * (k.scrollSpeed > 0 ? k.scrollSpeed : 1); // Scroll speed (#315): the helper keeps the remainder
+      ev.dx = (Number(ev.dx) || 0) * f;
+      ev.dy = (Number(ev.dy) || 0) * f;
     }
     if (ev.t === T.K_KEY_DOWN && ev.code === 'Escape' && this.dragRecv && this.dragRecv.dragging) this.dragRecv.cancel('cancelled');
     this._injectEv(ev);

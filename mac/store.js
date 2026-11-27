@@ -59,6 +59,7 @@ const DEFAULT_SETTINGS = {
     crossingModifier: '', // optional modifier held while leaving this Mac at an edge
     speed: 1.0,
     reverseScroll: false,
+    scrollSpeed: 1.0, // the other computer's wheel times this (#315)
     linked: true, // mouse and keyboard sharing on (the hotkey's double-tap switches it); synced with the peer
     linkedBy: {}, // The last `linked` per paired device id, restored on connect
     portalsByPeer: {}, // opt-in directional display-edge portals, stored per paired device

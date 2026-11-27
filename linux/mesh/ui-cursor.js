@@ -22,6 +22,7 @@ UI.tab({
     const set = (partial) => api.setKvm(partial);
 
     const speed = UI.slider({ min: 0.25, max: 3, step: 0.05, format: (v) => v.toFixed(2) + '×' }, (v) => set({ speed: v }));
+    const scrollSpeed = UI.slider({ min: 0.25, max: 4, step: 0.25, format: (v) => v.toFixed(2) + '×' }, (v) => set({ scrollSpeed: v }));
     const reverse = UI.switch((v) => set({ reverseScroll: v }), { label: t('Reverse scrolling') });
     const gestures = UI.switch((v) => set({ gestures: v }), { label: t('Trackpad gestures') });
     const gestureRow = UI.row(t('Trackpad gestures'), t('Pinch to zoom, swipe between desktops, Task View / Mission Control, back and forward — done the native way on {name}. The same on both'), [gestures]);
@@ -40,6 +41,7 @@ UI.tab({
       { on: { get: (s) => s.kvm.beDriven, set: (v) => set({ beDriven: v }) }, label: t('Use {name}’s mouse and keyboard on {me}'), hint: t('Push the pointer past the edge there'), rows: [
         UI.row(t('Pointer speed here'), '', [speed]),
         UI.row(t('Reverse scrolling'), '', [reverse]),
+        UI.row(t('Scroll speed'), t('Another computer’s mouse wheel here'), [scrollSpeed]),
       ] },
       { on: { get: (s) => s.kvm.driveOther, set: (v) => set({ driveOther: v }) }, label: t('Use {me}’s mouse and keyboard on {name}'), hint: t('Push the pointer past the edge'), rows: [
         UI.row(t('Edge resistance'), t('Push a little further to cross'), [resistance]),
@@ -70,6 +72,7 @@ UI.tab({
       crossing.update(s);
       speed.set(s.kvm.speed);
       reverse.set(s.kvm.reverseScroll);
+      scrollSpeed.set(s.kvm.scrollSpeed || 1);
       gestures.set(s.kvm.gestures !== false);
       syncPads.set(s.kvm.syncPads === true);
       shake.set(s.kvm.shakeHome !== false);

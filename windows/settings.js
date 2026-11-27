@@ -78,6 +78,7 @@ function normalize(s) {
       along: typeof kvm.along === 'number' && Number.isFinite(kvm.along) ? Math.round(kvm.along) : null, // the other computer along our side, points (shared/kvm-geom.js); null: centred
       speed: Math.round(num(kvm.speed, 1.0, 0.25, 3) * 100) / 100,
       reverseScroll: bool(kvm.reverseScroll, false),
+      scrollSpeed: Math.round(num(kvm.scrollSpeed, 1.0, 0.25, 4) * 100) / 100, // the other computer's wheel times this (#315)
       linked: bool(kvm.linked, true), // cursor sharing on (the hotkey's double-tap switches it, kvm.link)
       // The last `linked` per paired device id, restored on connect
       linkedBy: kvm.linkedBy && typeof kvm.linkedBy === 'object'

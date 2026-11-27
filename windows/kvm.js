@@ -645,7 +645,7 @@ class Kvm {
       ev.dy = (Number(ev.dy) || 0) * k.speed;
       if (!Number.isFinite(ev.dx) || !Number.isFinite(ev.dy)) return;
     } else if (ev.t === T.K_WHEEL) {
-      const direction = k.reverseScroll ? -1 : 1;
+      const direction = (k.reverseScroll ? -1 : 1) * (k.scrollSpeed > 0 ? k.scrollSpeed : 1); // Scroll speed (#315): the helper keeps the remainder
       ev.dx = (Number(ev.dx) || 0) * direction;
       ev.dy = (Number(ev.dy) || 0) * direction;
       if (!Number.isFinite(ev.dx) || !Number.isFinite(ev.dy)) return;
