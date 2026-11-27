@@ -33,6 +33,8 @@ UI.tab({
     let hidden = false;
     let asking = '';
     const chosen = new Set(); // names in cwd
+    let anchor = ''; // the item last chosen or cleared: Shift-click takes everything from it to the one clicked (#319)
+    let shiftHeld = false; // Shift was down on the click being handled (set before the row's or checkbox's own handler runs)
     let confirmDelete = false;
     let renaming = ''; // the name being renamed
     let refs = 0;
@@ -69,6 +71,7 @@ UI.tab({
     newName.addEventListener('keydown', (e) => { if (e.key === 'Enter') mkdir(); else if (e.key === 'Escape') newRow.hidden = true; });
 
     const list = el('div', { class: 'hub-list hub-fs-list' });
+    list.addEventListener('click', (e) => { shiftHeld = e.shiftKey; }, true);
     const status = el('div', { class: 'hint hub-fs-status', attrs: { 'data-literal': '' } });
     const listCard = UI.card('', [list]);
     const wrap = el('div', { class: 'hub-fs' }, [bar, selBar, newRow, listCard, status]);
@@ -123,6 +126,7 @@ UI.tab({
       cwd = path;
       asking = path;
       chosen.clear();
+      anchor = '';
       confirmDelete = false;
       renaming = '';
       newRow.hidden = true;
@@ -145,10 +149,22 @@ UI.tab({
       paint();
     }
 
+    // Choose or clear an item; with Shift held, every item from the anchor to it, as in a file manager.
+    function choose(it, on) {
+      const at = items.findIndex((x) => x.name === it.name);
+      const from = shiftHeld && anchor ? items.findIndex((x) => x.name === anchor) : -1;
+      const span = from < 0 || at < 0 ? [it] : items.slice(Math.min(from, at), Math.max(from, at) + 1);
+      for (const x of span) { if (on) chosen.add(x.name); else chosen.delete(x.name); }
+      anchor = it.name;
+      shiftHeld = false;
+      confirmDelete = false;
+      paint();
+    }
+
     function row(it) {
       const check = el('input', { type: 'checkbox', class: 'hub-fs-check', attrs: { 'data-literal': '', 'aria-label': tr('Choose {file}', { file: it.name }) } });
       check.checked = chosen.has(it.name);
-      check.onchange = () => { if (check.checked) chosen.add(it.name); else chosen.delete(it.name); confirmDelete = false; paint(); };
+      check.onchange = () => choose(it, check.checked);
       const when = it.at ? UI.clock(it.at) : '';
       const hint = it.dir ? [it.n != null ? tr(it.n === 1 ? '{count} item' : '{count} items', { count: it.n }) : tr('Folder'), when] : [UI.bytes(it.size || 0), when];
       let r;
