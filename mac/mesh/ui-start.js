@@ -203,7 +203,6 @@
 
   // A tile was clicked: a connected device becomes the selected one (hub.select) and its sections
   // open (the open one when it exists for it, else its first); a phone nearby connects.
-  let connectAfter = null; // { id, at }: a phone the user clicked to connect, selected when it is up
   let goAfter = null; // { id, kind, timer }: open the sections once the new selection reached this window
   function pick(t) {
     if (t.action === 'connect') {
@@ -225,6 +224,7 @@
   // Every known device above the sections: paired phones (wallpaper, name, link) and computers (OS icon,
   // name, ping/transport), devices only another one reaches with a "via" line (not clickable).
   let phonesKey = '';
+  let connectAfter = null; // { id, at }: a phone the user clicked to connect, selected when it is up
   let assetsSeen = -1;
   function renderPhones(s) {
     const ph = s.phone || { nearby: [] };
